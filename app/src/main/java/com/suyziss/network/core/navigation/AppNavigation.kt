@@ -13,6 +13,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.res.stringResource
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavGraph.Companion.findStartDestination
@@ -20,6 +21,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import com.suyziss.network.R
 import com.suyziss.network.feature.dashboard.DashboardScreen
 import com.suyziss.network.feature.dashboard.DashboardViewModel
 import com.suyziss.network.feature.network.NetworkScreen
@@ -27,19 +29,19 @@ import com.suyziss.network.feature.simple.SimpleScreen
 
 private data class Destination(val route: String, val label: String, val icon: androidx.compose.ui.graphics.vector.ImageVector)
 
-private val destinations = listOf(
-    Destination("home", "Home", Icons.Default.Home),
-    Destination("test", "Test", Icons.Default.Speed),
-    Destination("network", "Network", Icons.Default.NetworkCheck),
-    Destination("statistics", "Statistics", Icons.Default.QueryStats),
-    Destination("settings", "Settings", Icons.Default.Settings)
-)
-
 @Composable
 fun AppNavigation() {
     val navController = rememberNavController()
     val backStack by navController.currentBackStackEntryAsState()
     val currentRoute = backStack?.destination?.route
+    val destinations = listOf(
+        Destination("home", stringResource(R.string.nav_home), Icons.Default.Home),
+        Destination("test", stringResource(R.string.nav_test), Icons.Default.Speed),
+        Destination("network", stringResource(R.string.nav_network), Icons.Default.NetworkCheck),
+        Destination("statistics", stringResource(R.string.nav_statistics), Icons.Default.QueryStats),
+        Destination("settings", stringResource(R.string.nav_settings), Icons.Default.Settings)
+    )
+
     Scaffold(bottomBar = {
         NavigationBar {
             destinations.forEach { destination ->
@@ -65,7 +67,7 @@ fun AppNavigation() {
                 DashboardScreen(network, padding, { navController.navigate("test") }, { navController.navigate("network") })
             }
             composable("test") {
-                SimpleScreen("Speed Test", "The real measurement engine is scheduled for the Network Engine stage. No synthetic speed values are displayed.")
+                SimpleScreen(stringResource(R.string.speed_test_title), stringResource(R.string.speed_test_status))
             }
             composable("network") {
                 val viewModel: DashboardViewModel = hiltViewModel()
@@ -73,10 +75,10 @@ fun AppNavigation() {
                 NetworkScreen(network, padding)
             }
             composable("statistics") {
-                SimpleScreen("Statistics", "Persistent test history and charts will be connected after the measurement database is implemented.")
+                SimpleScreen(stringResource(R.string.statistics_title), stringResource(R.string.statistics_status))
             }
             composable("settings") {
-                SimpleScreen("Settings", "Theme, language and privacy preferences will be implemented in the settings stage.")
+                SimpleScreen(stringResource(R.string.settings_title), stringResource(R.string.settings_status))
             }
         }
     }
