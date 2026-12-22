@@ -18,7 +18,9 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.suyziss.network.R
 import com.suyziss.network.domain.model.NetworkSnapshot
 import com.suyziss.network.domain.model.NetworkTransport
 
@@ -28,30 +30,28 @@ fun DashboardScreen(network: NetworkSnapshot, contentPadding: PaddingValues, onO
         modifier = Modifier.fillMaxSize().padding(contentPadding).padding(horizontal = 20.dp, vertical = 18.dp),
         verticalArrangement = Arrangement.spacedBy(18.dp)
     ) {
-        Text("Suyziss Network", style = MaterialTheme.typography.headlineMedium)
-        Text("Network overview", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(stringResource(R.string.dashboard_title), style = MaterialTheme.typography.headlineMedium)
+        Text(stringResource(R.string.dashboard_overview), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Card(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(24.dp),
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
             Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Text("CONNECTION", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
-                Text(if (network.connected) "Connected" else "Disconnected", style = MaterialTheme.typography.headlineSmall)
+                Text(stringResource(R.string.connection), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+                Text(stringResource(if (network.connected) R.string.connected else R.string.disconnected), style = MaterialTheme.typography.headlineSmall)
                 Text(transportLabel(network.transport), style = MaterialTheme.typography.bodyLarge)
                 Text(
-                    if (network.validated) "Internet access verified by Android"
-                    else if (network.connected) "Network connected · internet not verified"
-                    else "Waiting for a network connection",
+                    stringResource(if (network.validated) R.string.internet_verified else if (network.connected) R.string.internet_unverified else R.string.waiting_network),
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     style = MaterialTheme.typography.bodyMedium
                 )
             }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            MetricCard("Internet", if (network.validated) "Available" else "Unknown", Modifier.weight(1f))
-            MetricCard("Metered", if (network.isMetered) "Yes" else "No", Modifier.weight(1f))
+            MetricCard(stringResource(R.string.internet), stringResource(if (network.validated) R.string.available else R.string.unknown), Modifier.weight(1f))
+            MetricCard(stringResource(R.string.metered), stringResource(if (network.isMetered) R.string.yes else R.string.no), Modifier.weight(1f))
         }
         Spacer(Modifier.height(2.dp))
-        Button(onClick = onOpenTest, modifier = Modifier.fillMaxWidth()) { Text("Open Speed Test") }
-        OutlinedButton(onClick = onOpenNetwork, modifier = Modifier.fillMaxWidth()) { Text("Network details") }
+        Button(onClick = onOpenTest, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.open_speed_test)) }
+        OutlinedButton(onClick = onOpenNetwork, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.network_details)) }
     }
 }
 
@@ -66,11 +66,12 @@ private fun MetricCard(title: String, value: String, modifier: Modifier = Modifi
     }
 }
 
-private fun transportLabel(transport: NetworkTransport): String = when (transport) {
-    NetworkTransport.WIFI -> "Wi-Fi"
-    NetworkTransport.CELLULAR -> "Mobile network"
-    NetworkTransport.ETHERNET -> "Ethernet"
-    NetworkTransport.VPN -> "VPN"
-    NetworkTransport.OTHER -> "Other connection"
-    NetworkTransport.NONE -> "No active network"
-}
+@Composable
+private fun transportLabel(transport: NetworkTransport): String = stringResource(when (transport) {
+    NetworkTransport.WIFI -> R.string.wifi
+    NetworkTransport.CELLULAR -> R.string.mobile_network
+    NetworkTransport.ETHERNET -> R.string.ethernet
+    NetworkTransport.VPN -> R.string.vpn
+    NetworkTransport.OTHER -> R.string.other_connection
+    NetworkTransport.NONE -> R.string.no_active_network
+})
