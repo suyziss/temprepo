@@ -67,7 +67,7 @@ fun AppNavigation() {
                 DashboardScreen(network, padding, { navController.navigate("test") }, { navController.navigate("network") })
             }
             composable("test") {
-                SimpleScreen(stringResource(R.string.speed_test_title), stringResource(R.string.speed_test_status))
+                SimpleScreen(stringResource(R.string.speed_test_title), stringResource(R.string.speed_test_status), padding)
             }
             composable("network") {
                 val viewModel: DashboardViewModel = hiltViewModel()
@@ -75,10 +75,10 @@ fun AppNavigation() {
                 NetworkScreen(network, padding)
             }
             composable("statistics") {
-                SimpleScreen(stringResource(R.string.statistics_title), stringResource(R.string.statistics_status))
+                SimpleScreen(stringResource(R.string.statistics_title), stringResource(R.string.statistics_status), padding)
             }
             composable("settings") {
-                SimpleScreen(stringResource(R.string.settings_title), stringResource(R.string.settings_status))
+                SimpleScreen(stringResource(R.string.settings_title), stringResource(R.string.settings_status), padding)
             }
         }
     }
